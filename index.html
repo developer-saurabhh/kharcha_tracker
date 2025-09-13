@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kharcha Tracker</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts for clean look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h1>💰 Kharcha Tracker</h1>
+    <button id="darkModeToggle">theme </button>
+  </nav>
+  <main>
+    <section class="card add-transaction">
+      <h2>Add Income / Expense</h2>
+      <form id="transactionForm">
+        <input type="text" id="desc" placeholder="Description (e.g. Pizza)" required>
+        <input type="number" id="amount" placeholder="Amount (₹)" required min="1">
+        <select id="type">
+          <option value="Expense">Expense</option>
+          <option value="Income">Income</option>
+        </select>
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="date" id="date" required>
+        <button type="submit" class="btn">Add</button>
+      </form>
+    </section>
+    
+    <section class="dashboard card">
+      <h2>Dashboard</h2>
+      <div class="stats">
+        <div>Total Income: <span id="totalIncome">₹0</span></div>
+        <div>Total Expense: <span id="totalExpense">₹0</span></div>
+        <div>Current Balance: <span id="currentBalance">₹0</span></div>
+      </div>
+      <div class="filters">
+        <label>Filter:
+          <select id="dateFilter">
+            <option value="all">All</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+          </select>
+        </label>
+        <button id="exportCSV" class="btn">Export CSV</button>
+      </div>
+      <div class="charts">
+        <canvas id="pieChart"></canvas>
+        <canvas id="barChart"></canvas>
+      </div>
+    </section>
+
+    <section class="transactions card">
+      <h2>Transactions</h2>
+      <ul id="transactionList"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
